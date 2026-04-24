@@ -1,1 +1,118 @@
-Hasil simulasi ada di output.txt 
+==========================================================
+      KOST-HUB: Sistem Manajemen Kos Mahasiswa ITK        
+==========================================================
+
+--- STATUS AWAL SISTEM ---
+ [Kamar]
+  Kamar 101 | Status: Tersedia | Harga Sewa: Rp1,000,000/bulan
+  Kamar 102 | Status: Tersedia | Harga Sewa: Rp1,200,000/bulan
+  Kamar 103 | Status: Tersedia | Harga Sewa: Rp1,500,000/bulan
+ [Penyewa]
+  Penyewa: Ariel (04221050) | Saldo: Rp3,500,000 | Kamar: Tidak ada | Bayar: -
+  Penyewa: Budi (04221055) | Saldo: Rp400,000 | Kamar: Tidak ada | Bayar: -
+  Penyewa: Citra (04221060) | Saldo: Rp2,800,000 | Kamar: Tidak ada | Bayar: -
+  Penyewa: Dimas (04221070) | Saldo: Rp1,000,000 | Kamar: Tidak ada | Bayar: -
+ [Pemilik Kos]
+  Pemilik Kos: Pak Hendra | Total Pendapatan: Rp0
+
+
+==========================================
+          BLOK SIMULASI GAGAL             
+==========================================
+
+[SKENARIO GAGAL #1] Memesan kamar yang sudah 'Terisi'
+----------------------------------------------------------
+
+  >> Ariel (NIM: 04221050) mencoba memesan Kamar 101...
+  [SUKSES] Ariel berhasil memesan Kamar 101.
+           Status kamar sekarang: Terisi
+           Tagihan bulan ini: Rp1,000,000 (belum dibayar)
+
+  >> Citra (NIM: 04221060) mencoba memesan Kamar 101...
+  [GAGAL] Pemesanan ditolak! Kamar 101 sudah berstatus 'Terisi'.
+          Silakan pilih kamar lain yang masih tersedia.
+
+[SKENARIO GAGAL #2] Bayar tagihan dengan saldo tidak mencukupi
+----------------------------------------------------------
+
+  >> Budi (NIM: 04221055) mencoba memesan Kamar 102...
+  [SUKSES] Budi berhasil memesan Kamar 102.
+           Status kamar sekarang: Terisi
+           Tagihan bulan ini: Rp1,200,000 (belum dibayar)
+
+  >> Budi mencoba membayar tagihan bulan ini...
+  [GAGAL] Saldo tidak cukup!
+          Saldo saat ini   : Rp400,000
+          Tagihan           : Rp1,200,000
+          Kekurangan        : Rp800,000
+          Sistem menolak: saldo tidak boleh menjadi minus.
+
+[SKENARIO GAGAL #3] Bayar tagihan bulan ke-2 saat saldo sudah 0
+----------------------------------------------------------
+
+  >> Dimas (NIM: 04221070) mencoba memesan Kamar 103...
+  [SUKSES] Dimas berhasil memesan Kamar 103.
+           Status kamar sekarang: Terisi
+           Tagihan bulan ini: Rp1,500,000 (belum dibayar)
+
+  >> Dimas mencoba membayar tagihan bulan ini...
+  [GAGAL] Saldo tidak cukup!
+          Saldo saat ini   : Rp1,000,000
+          Tagihan           : Rp1,500,000
+          Kekurangan        : Rp500,000
+          Sistem menolak: saldo tidak boleh menjadi minus.
+
+
+==========================================
+          BLOK SIMULASI SUKSES            
+==========================================
+
+[SKENARIO SUKSES #1] Pemesanan kamar berhasil (kamar tersedia)
+----------------------------------------------------------
+
+  [INFO] Dimas mengakhiri kontrak dan keluar dari Kamar 103.
+
+  >> Citra (NIM: 04221060) mencoba memesan Kamar 103...
+  [SUKSES] Citra berhasil memesan Kamar 103.
+           Status kamar sekarang: Terisi
+           Tagihan bulan ini: Rp1,500,000 (belum dibayar)
+
+[SKENARIO SUKSES #2] Pembayaran tagihan bulanan berhasil
+----------------------------------------------------------
+
+  >> Ariel mencoba membayar tagihan bulan ini...
+  [INFO] Pendapatan Pak Hendra tercatat +Rp1,000,000. Total: Rp1,000,000
+  [SUKSES] Tagihan berhasil dibayar!
+           Saldo sebelum : Rp3,500,000
+           Dibayarkan    : Rp1,000,000
+           Saldo sekarang: Rp2,500,000
+           Status bayar  : Lunas
+
+[SKENARIO SUKSES #3] Pembayaran tagihan oleh penyewa lain berhasil
+----------------------------------------------------------
+
+  >> Citra mencoba membayar tagihan bulan ini...
+  [INFO] Pendapatan Pak Hendra tercatat +Rp1,500,000. Total: Rp2,500,000
+  [SUKSES] Tagihan berhasil dibayar!
+           Saldo sebelum : Rp2,800,000
+           Dibayarkan    : Rp1,500,000
+           Saldo sekarang: Rp1,300,000
+           Status bayar  : Lunas
+
+
+--- STATUS AKHIR SISTEM ---
+ [Kamar]
+  Kamar 101 | Status: Terisi | Harga Sewa: Rp1,000,000/bulan
+  Kamar 102 | Status: Terisi | Harga Sewa: Rp1,200,000/bulan
+  Kamar 103 | Status: Terisi | Harga Sewa: Rp1,500,000/bulan
+ [Penyewa]
+  Penyewa: Ariel (04221050) | Saldo: Rp2,500,000 | Kamar: 101 | Bayar: Lunas
+  Penyewa: Budi (04221055) | Saldo: Rp400,000 | Kamar: 102 | Bayar: Belum Lunas
+  Penyewa: Citra (04221060) | Saldo: Rp1,300,000 | Kamar: 103 | Bayar: Lunas
+  Penyewa: Dimas (04221070) | Saldo: Rp1,000,000 | Kamar: Tidak ada | Bayar: -
+ [Pemilik Kos]
+  Pemilik Kos: Pak Hendra | Total Pendapatan: Rp2,500,000
+
+==========================================================
+                  Simulasi Selesai                        
+==========================================================
